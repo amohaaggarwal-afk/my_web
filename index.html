@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pathways School Noida - Grade 6 Campus Map</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header & Search */
+    header {
+      background: #1d4ed8;
+      color: white;
+      padding: 12px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #1d4ed8;
+      color: white;
+      border-color: #1d4ed8;
+    }
+
+    /* Interactive Map Container */
+    .map-wrapper {
+      flex: 1;
+      overflow: auto;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .zone {
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .zone:hover rect, .zone.selected rect {
+      stroke: #0f172a;
+      stroke-width: 3px;
+    }
+
+    .zone.dimmed {
+      opacity: 0.25;
+    }
+
+    .zone-label {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #0f172a;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+
+    .zone-sub {
+      font-size: 9px;
+      fill: #334155;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+
+    /* Bottom Info Card */
+    .info-card {
+      background: #ffffff;
+      border-top: 2px solid #1d4ed8;
+      padding: 14px 16px;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.08);
+      min-height: 125px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #dbeafe;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+
+    .info-card h2 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏫 Pathways Noida • Grade 6 Guide</h1>
+    <input type="text" id="searchInput" class="search-box" placeholder="Search class, lab, dining, pool..." />
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All Zones</button>
+    <button class="filter-btn" data-filter="academic">Academic & Labs</button>
+    <button class="filter-btn" data-filter="sports">Dining & Sports</button>
+    <button class="filter-btn" data-filter="support">Entrance & Support</button>
+  </div>
+
+  <div class="map-wrapper">
+    <svg viewBox="0 0 400 470" xmlns="http://w3.org">
+      <!-- Campus Background Roads/Paths -->
+      <rect x="10" y="10" width="380" height="450" rx="12" fill="#f8fafc" />
+      <path d="M200 65 L200 380 M95 160 L305 160 M95 250 L305 250" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round" />
+
+      <!-- 1. Main Entrance & Reception -->
+      <g class="zone" data-id="entrance" data-category="support" data-keywords="gate entrance reception security">
+        <rect x="125" y="20" width="150" height="45" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+        <text x="200" y="40" class="zone-label">🚪 Main Gate & Reception</text>
+        <text x="200" y="53" class="zone-sub">Visitor Desk & Security</text>
+      </g>
+
+      <!-- 2. Infirmary -->
+      <g class="zone" data-id="infirmary" data-category="support" data-keywords="medical room infirmary nurse doctor sick">
+        <rect x="290" y="20" width="90" height="45" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+        <text x="335" y="40" class="zone-label">🏥 Infirmary</text>
+        <text x="335" y="53" class="zone-sub">Medical Room</text>
+      </g>
+
+      <!-- 3. Central Skylit Atrium -->
+      <g class="zone" data-id="atrium" data-category="support" data-keywords="atrium center hub meeting">
+        <rect x="135" y="130" width="130" height="60" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+        <text x="200" y="157" class="zone-label">☀️ Central Atrium</text>
+        <text x="200" y="171" class="zone-sub">Main Campus Hub</text>
+      </g>
+
+      <!-- 4. Middle School Block (Grade 6) -->
+      <g class="zone" data-id="middle" data-category="academic" data-keywords="middle school grade 6 myp homeroom classroom">
+        <rect x="20" y="110" width="100" height="80" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
+        <text x="70" y="145" class="zone-label">🏫 Middle School</text>
+        <text x="70" y="159" class="zone-sub">Grade 6 Homerooms</text>
+      </g>
+
+      <!-- 5. Science & ICT Labs -->
+      <g class="zone" data-id="labs" data-category="academic" data-keywords="science lab ict computer physics chemistry biology">
+        <rect x="280" y="110" width="100" height="80" rx="8" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="330" y="145" class="zone-label">🔬 Science & ICT</text>
+        <text x="330" y="159" class="zone-sub">Labs & Tech Rooms</text>
+      </g>
+
+      <!-- 6. Design & Tech (DT) Workshop -->
+      <g class="zone" data-id="dt" data-category="academic" data-keywords="dt design technology workshop makerspace">
+        <rect x="20" y="210" width="100" height="65" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="70" y="240" class="zone-label">🛠️ DT Workshop</text>
+        <text x="70" y="254" class="zone-sub">MYP Design Lab</text>
+      </g>
+
+      <!-- 7. Library & Media Centre -->
+      <g class="zone" data-id="library" data-category="academic" data-keywords="library books study reading media">
+        <rect x="140" y="215" width="120" height="55" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+        <text x="200" y="240" class="zone-label">📖 Library</text>
+        <text x="200" y="254" class="zone-sub">& Media Centre</text>
+      </g>
+
+      <!-- 8. Performing & Visual Arts -->
+      <g class="zone" data-id="arts" data-category="academic" data-keywords="music dance drama theatre art studio">
+        <rect x="280" y="210" width="100" height="65" rx="8" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" />
+        <text x="330" y="240" class="zone-label">🎭 Arts Studios</text>
+        <text x="330" y="254" class="zone-sub">Music, Dance & Art</text>
+      </g>
+
+      <!-- 9. Versatile Block (Dining & Indoor Sports) -->
+      <g class="zone" data-id="versatile" data-category="sports" data-keywords="dining hall lunch food pool swimming gym squash">
+        <rect x="25" y="295" width="350" height="65" rx="8" fill="#99f6e4" stroke="#0d9488" stroke-width="1.5" />
+        <text x="200" y="324" class="zone-label">🍽️ Versatile Block: Dining Hall & Indoor Sports</text>
+        <text x="200" y="339" class="zone-sub">Cafeteria • Swimming Pool • Gym • Squash Courts</text>
+      </g>
+
+      <!-- 10. Amphitheatre & Outdoor Fields -->
+      <g class="zone" data-id="outdoor" data-category="sports" data-keywords="amphitheatre football basketball tennis ground field">
+        <rect x="25" y="378" width="350" height="68" rx="8" fill="#a7f3d0" stroke="#059669" stroke-width="1.5" />
+        <text x="200" y="408" class="zone-label">⚽ Main Amphitheatre & Outdoor Fields</text>
+        <text x="200" y="423" class="zone-sub">1000+ Seat Amphitheatre • Football • Basketball • Tennis</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="info-card" id="infoCard">
+    <span class="badge" id="zoneBadge">Tip for 6th Graders</span>
+    <h2 id="zoneTitle">Tap any building on the map</h2>
+    <p id="zoneDesc">Select a block above or type in the search bar to see exact walking directions from the Central Atrium.</p>
+  </div>
+
+  <script>
+    const campusData = {
+      entrance: {
+        badge: "Entrance & Admin",
+        title: "🚪 Main Gate & Reception",
+        desc: "Located at the front of the campus. Walk straight ahead from the reception lobby to reach the Central Skylit Atrium."
+      },
+      infirmary: {
+        badge: "Health & Safety",
+        title: "🏥 Medical Room (Infirmary)",
+        desc: "Right next to the Main Gate & Reception on the Ground Floor. Visit here anytime you feel unwell or need first aid."
+      },
+      atrium: {
+        badge: "Central Hub",
+        title: "☀️ Central Skylit Atrium",
+        desc: "The main glass-roofed gathering area in the middle of the school. All Middle School classrooms, labs, and the dining block connect from here."
+      },
+      middle: {
+        badge: "Grade 6 / MYP",
+        title: "🏫 Middle School Block",
+        desc: "From the Central Atrium, head to the left academic wing. Your Grade 6 homerooms and lockers are located on these floors."
+      },
+      labs: {
+        badge: "Academic Wing",
